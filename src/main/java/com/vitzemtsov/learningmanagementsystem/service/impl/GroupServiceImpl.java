@@ -20,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashSet;
 
+@Transactional
 @Service
 @RequiredArgsConstructor
 public class GroupServiceImpl implements GroupService {
@@ -30,6 +31,7 @@ public class GroupServiceImpl implements GroupService {
 
     final int MIN_GROUPS_PER_STUDENT = 1;
 
+    @Transactional
     @Override
     public GroupResponse create(GroupRequest groupRequest) {
         Group group = groupMapper.toEntity(groupRequest);
@@ -49,6 +51,7 @@ public class GroupServiceImpl implements GroupService {
         return groupMapper.toResponse(updated);
     }
 
+    @Transactional
     @Override
     public GroupResponse getById(Long id) {
         Group group = groupRepository.findById(id)
@@ -57,6 +60,7 @@ public class GroupServiceImpl implements GroupService {
         return groupMapper.toResponse(group);
     }
 
+    @Transactional
     @Override
     public Page<@NonNull GroupResponse> getAll(Pageable pageable) {
         return groupRepository.findAll(pageable)

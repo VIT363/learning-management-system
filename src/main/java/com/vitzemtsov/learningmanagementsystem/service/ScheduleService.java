@@ -21,4 +21,6 @@ public interface ScheduleService {
     Page<@NonNull ScheduleResponse> getByGroupId(Long id, Pageable pageable);
 
     Page<@NonNull ScheduleResponse> getByTeacherId(Long id, Pageable pageable);
+
+    void deleteOldSchedules();
 }

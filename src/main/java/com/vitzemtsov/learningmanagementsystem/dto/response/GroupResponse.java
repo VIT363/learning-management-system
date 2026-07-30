@@ -3,6 +3,8 @@ package com.vitzemtsov.learningmanagementsystem.dto.response;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.Set;
+
 @Getter
 @Setter
 public class GroupResponse {
@@ -11,5 +13,5 @@ public class GroupResponse {
 
     private String name;
 
-    private Integer studentCount;
+    private Set<String> students;
 }

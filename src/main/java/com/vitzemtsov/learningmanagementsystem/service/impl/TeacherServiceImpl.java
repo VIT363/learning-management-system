@@ -14,6 +14,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+@Transactional
 @RequiredArgsConstructor
 @Service
 public class TeacherServiceImpl implements TeacherService {
@@ -25,7 +26,7 @@ public class TeacherServiceImpl implements TeacherService {
     public TeacherResponse create(TeacherRequest request) {
         Teacher teacher = mapper.toEntity(request);
         Teacher saved = repository.save(teacher);
-        return mapper.response(saved);
+        return mapper.toResponse(saved);
     }
 
     @Transactional
@@ -40,21 +41,23 @@ public class TeacherServiceImpl implements TeacherService {
             update.setLastName(request.getLastName());
         }
 
-        return mapper.response(update);
+        return mapper.toResponse(update);
     }
 
+    @Transactional
     @Override
     public TeacherResponse getById(Long id) {
         Teacher teacher = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Teacher", id));
 
-        return mapper.response(teacher);
+        return mapper.toResponse(teacher);
     }
 
+    @Transactional
     @Override
     public Page<@NonNull TeacherResponse> getAll(Pageable pageable) {
         return repository.findAll(pageable)
-                .map(mapper::response);
+                .map(mapper::toResponse);
     }
 
     @Transactional

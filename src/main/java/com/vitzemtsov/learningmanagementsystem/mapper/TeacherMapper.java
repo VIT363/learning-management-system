@@ -8,7 +8,7 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public interface TeacherMapper {
 
-    TeacherResponse response(Teacher teacher);
+    TeacherResponse toResponse(Teacher teacher);
 
     Teacher toEntity(TeacherRequest request);
 }

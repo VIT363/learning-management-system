@@ -13,9 +13,5 @@ public class CourseResponse {
 
     private String description;
 
-    private Long teacherId;
-
-    private String teacherFirstName;
-
-    private String teacherLastName;
+    private TeacherResponse teacher;
 }

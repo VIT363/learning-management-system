@@ -16,7 +16,9 @@ import org.jspecify.annotations.NonNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+@Transactional
 @Service
 @RequiredArgsConstructor
 public class CourseServiceImpl implements CourseService {
@@ -26,6 +28,7 @@ public class CourseServiceImpl implements CourseService {
     private final CourseMapper courseMapper;
     private final ScheduleRepository scheduleRepository;
 
+    @Transactional
     @Override
     public CourseResponse create(CourseRequest request) {
         Teacher teacher = teacherRepository.findById(request.getTeacherId())
@@ -38,6 +41,7 @@ public class CourseServiceImpl implements CourseService {
         return courseMapper.toResponse(saved);
     }
 
+    @Transactional
     @Override
     public CourseResponse getById(Long id) {
         Course course = courseRepository.findById(id)
@@ -46,12 +50,14 @@ public class CourseServiceImpl implements CourseService {
         return courseMapper.toResponse(course);
     }
 
+    @Transactional
     @Override
     public Page<@NonNull CourseResponse> getAll(Pageable pageable) {
         return courseRepository.findAll(pageable)
                 .map(courseMapper::toResponse);
     }
 
+    @Transactional
     @Override
     public CourseResponse update(Long id, CourseRequest request) {
         Course updated = courseRepository.findById(id)
@@ -72,6 +78,7 @@ public class CourseServiceImpl implements CourseService {
         return courseMapper.toResponse(saved);
     }
 
+    @Transactional
     @Override
     public void delete(Long id) {
         if (!courseRepository.existsById(id))

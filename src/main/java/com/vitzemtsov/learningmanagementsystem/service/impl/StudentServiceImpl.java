@@ -20,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.HashSet;
 import java.util.Set;
 
+@Transactional
 @Service
 @RequiredArgsConstructor
 public class StudentServiceImpl implements StudentService {
@@ -44,7 +45,7 @@ public class StudentServiceImpl implements StudentService {
             group.addStudent(saved);
         }
 
-        return mapper.response(saved);
+        return mapper.toResponse(saved);
     }
 
     @Override
@@ -78,22 +79,24 @@ public class StudentServiceImpl implements StudentService {
         }
 
         Student updated = studentRepository.save(existing);
-        return mapper.response(updated);
+        return mapper.toResponse(updated);
     }
 
+    @Transactional
     @Override
     public StudentResponse getById(Long id) {
 
         Student student = studentRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Student", id));
 
-        return mapper.response(student);
+        return mapper.toResponse(student);
     }
 
+    @Transactional
     @Override
     public Page<@NonNull StudentResponse> getAll(Pageable pageable) {
         return studentRepository.findAll(pageable)
-                .map(mapper::response);
+                .map(mapper::toResponse);
     }
 
     @Override
@@ -110,7 +113,8 @@ public class StudentServiceImpl implements StudentService {
         studentRepository.delete(student);
     }
 
-    private Set<Group> getGroupsOrThrow(Set<Long> groupIds) {
+    @Transactional
+    public Set<Group> getGroupsOrThrow(Set<Long> groupIds) {
         Set<Group> groups = new HashSet<>(groupRepository.findAllById(groupIds));
 
         if (groups.size() != groupIds.size()) {

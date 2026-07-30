@@ -13,9 +13,9 @@ import java.util.stream.Collectors;
 @Mapper(componentModel = "spring")
 public interface StudentMapper {
 
-    StudentResponse response(Student student);
+    StudentResponse toResponse(Student student);
 
-    @Mapping(target = "groups", ignore = true)  // в сервисе заполнить!
+    @Mapping(target = "groups", ignore = true)
     Student toEntity(StudentRequest request);
 
     default Set<String> map(Set<Group> groups) {

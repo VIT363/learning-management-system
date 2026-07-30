@@ -23,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
+@Transactional
 @Service
 @RequiredArgsConstructor
 public class ScheduleServiceImpl implements ScheduleService {
@@ -97,6 +98,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         return scheduleMapper.toResponse(updated);
     }
 
+    @Transactional
     @Override
     public ScheduleResponse getById(Long id) {
         Schedule schedule = scheduleRepository.findById(id)
@@ -105,12 +107,14 @@ public class ScheduleServiceImpl implements ScheduleService {
         return scheduleMapper.toResponse(schedule);
     }
 
+    @Transactional
     @Override
     public Page<@NonNull ScheduleResponse> getAll(Pageable pageable) {
         return scheduleRepository.findAll(pageable)
                 .map(scheduleMapper::toResponse);
     }
 
+    @Transactional
     @Override
     public void delete(Long id) {
         if (!scheduleRepository.existsById(id)) {
@@ -119,19 +123,21 @@ public class ScheduleServiceImpl implements ScheduleService {
         scheduleRepository.deleteById(id);
     }
 
+    @Transactional
     @Override
     public Page<@NonNull ScheduleResponse> getByGroupId(Long id, Pageable pageable) {
         return scheduleRepository.findByGroupId(id, pageable)
                 .map(scheduleMapper::toResponse);
     }
 
+    @Transactional
     @Override
     public Page<@NonNull ScheduleResponse> getByTeacherId(Long id, Pageable pageable) {
         return scheduleRepository.findByCourse_Teacher_Id(id, pageable)
                 .map(scheduleMapper::toResponse);
     }
 
-    @Scheduled(cron = "0 0 3 * * ?")
+    @Scheduled(cron = "${app.scheduler.cron}")
     @Transactional
     public void deleteOldSchedules() {
         LocalDateTime oneYearAgo = LocalDateTime.now().minusYears(1);
