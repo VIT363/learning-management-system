@@ -2,35 +2,36 @@ package com.vitzemtsov.learningmanagementsystem.controller;
 
 import com.vitzemtsov.learningmanagementsystem.dto.request.GroupRequest;
 import com.vitzemtsov.learningmanagementsystem.dto.response.GroupResponse;
-import com.vitzemtsov.learningmanagementsystem.dto.response.ScheduleResponse;
 import com.vitzemtsov.learningmanagementsystem.service.GroupService;
-import com.vitzemtsov.learningmanagementsystem.service.ScheduleService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import static com.vitzemtsov.learningmanagementsystem.constants.ApiPaths.GROUPS;
+import static com.vitzemtsov.learningmanagementsystem.constants.ApiPaths.GROUPS_STUDENTS;
+import static com.vitzemtsov.learningmanagementsystem.constants.ApiPaths.ID_PATH;
+import static org.springframework.http.HttpStatus.CREATED;
+
 @RestController
-@RequestMapping("/api/v1/groups")
+@RequestMapping(GROUPS)
 @RequiredArgsConstructor
 @Validated
 public class GroupController {
 
     private final GroupService groupService;
-    private final ScheduleService scheduleService;
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
+    @ResponseStatus(CREATED)
     public GroupResponse create(@RequestBody @Valid GroupRequest request) {
         return groupService.create(request);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping(ID_PATH)
     public GroupResponse getById(@PathVariable @NotNull Long id) {
         return groupService.getById(id);
     }
@@ -40,32 +41,26 @@ public class GroupController {
         return groupService.getAll(pageable);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(ID_PATH)
     public GroupResponse update(@PathVariable @NotNull Long id,
                                 @RequestBody @Valid GroupRequest request) {
         return groupService.update(id, request);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping(ID_PATH)
     public void delete(@PathVariable @NotNull Long id) {
         groupService.delete(id);
     }
 
-    @PostMapping("/{groupId}/students/{studentId}")
+    @PostMapping(GROUPS_STUDENTS)
     public void addStudentToGroup(@PathVariable @NotNull Long groupId,
                                   @PathVariable @NotNull Long studentId) {
         groupService.addStudentToGroup(groupId, studentId);
     }
 
-    @DeleteMapping("/{groupId}/students/{studentId}")
+    @DeleteMapping(GROUPS_STUDENTS)
     public void removeStudentFromGroup(@PathVariable @NotNull Long groupId,
                                        @PathVariable @NotNull Long studentId) {
         groupService.removeStudentFromGroup(groupId, studentId);
-    }
-
-    @GetMapping("/{groupId}/schedules")
-    public Page<@NonNull ScheduleResponse> getSchedulesByGroup(@PathVariable @NotNull Long groupId,
-                                                               Pageable pageable) {
-        return scheduleService.getByGroupId(groupId, pageable);
     }
 }

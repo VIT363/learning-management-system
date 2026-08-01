@@ -14,13 +14,11 @@ public interface ScheduleService {
 
     ScheduleResponse getById(Long id);
 
-    Page<@NonNull ScheduleResponse> getAll(Pageable pageable);
-
     void delete(Long id);
 
-    Page<@NonNull ScheduleResponse> getByGroupId(Long id, Pageable pageable);
-
-    Page<@NonNull ScheduleResponse> getByTeacherId(Long id, Pageable pageable);
-
     void deleteOldSchedules();
+
+    Page<@NonNull ScheduleResponse> getSchedules(Long groupId,
+                                                 Long teacherId,
+                                                 Pageable pageable);
 }

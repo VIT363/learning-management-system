@@ -13,6 +13,7 @@ import com.vitzemtsov.learningmanagementsystem.repository.CourseRepository;
 import com.vitzemtsov.learningmanagementsystem.repository.GroupRepository;
 import com.vitzemtsov.learningmanagementsystem.repository.ScheduleRepository;
 import com.vitzemtsov.learningmanagementsystem.service.ScheduleService;
+import com.vitzemtsov.learningmanagementsystem.specification.ScheduleSpecification;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.data.domain.Page;
@@ -109,32 +110,11 @@ public class ScheduleServiceImpl implements ScheduleService {
 
     @Transactional
     @Override
-    public Page<@NonNull ScheduleResponse> getAll(Pageable pageable) {
-        return scheduleRepository.findAll(pageable)
-                .map(scheduleMapper::toResponse);
-    }
-
-    @Transactional
-    @Override
     public void delete(Long id) {
         if (!scheduleRepository.existsById(id)) {
             throw new ResourceNotFoundException("Schedule", id);
         }
         scheduleRepository.deleteById(id);
-    }
-
-    @Transactional
-    @Override
-    public Page<@NonNull ScheduleResponse> getByGroupId(Long id, Pageable pageable) {
-        return scheduleRepository.findByGroupId(id, pageable)
-                .map(scheduleMapper::toResponse);
-    }
-
-    @Transactional
-    @Override
-    public Page<@NonNull ScheduleResponse> getByTeacherId(Long id, Pageable pageable) {
-        return scheduleRepository.findByCourse_Teacher_Id(id, pageable)
-                .map(scheduleMapper::toResponse);
     }
 
     @Scheduled(cron = "${app.scheduler.cron}")
@@ -143,4 +123,17 @@ public class ScheduleServiceImpl implements ScheduleService {
         LocalDateTime oneYearAgo = LocalDateTime.now().minusYears(1);
         scheduleRepository.deleteByEndTimeBefore(oneYearAgo);
     }
+
+    @Transactional
+    @Override
+    public Page<@NonNull ScheduleResponse> getSchedules(Long groupId,
+                                                        Long teacherId,
+                                                        Pageable pageable) {
+
+        return scheduleRepository.findAll(
+                        ScheduleSpecification.byFilter(groupId, teacherId),
+                        pageable)
+                .map(scheduleMapper::toResponse);
+    }
 }
+

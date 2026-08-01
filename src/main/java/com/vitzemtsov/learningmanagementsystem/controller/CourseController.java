@@ -9,12 +9,15 @@ import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import static com.vitzemtsov.learningmanagementsystem.constants.ApiPaths.COURSES;
+import static com.vitzemtsov.learningmanagementsystem.constants.ApiPaths.ID_PATH;
+import static org.springframework.http.HttpStatus.CREATED;
+
 @RestController
-@RequestMapping("/api/v1/courses")
+@RequestMapping(COURSES)
 @RequiredArgsConstructor
 @Validated
 public class CourseController {
@@ -22,12 +25,12 @@ public class CourseController {
     private final CourseService courseService;
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
+    @ResponseStatus(CREATED)
     public CourseResponse create(@RequestBody @Valid CourseRequest request) {
         return courseService.create(request);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping(ID_PATH)
     public CourseResponse getById(@PathVariable @NotNull Long id) {
         return courseService.getById(id);
     }
@@ -37,12 +40,12 @@ public class CourseController {
         return courseService.getAll(pageable);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(ID_PATH)
     public CourseResponse update(@PathVariable @NotNull Long id, @RequestBody @Valid CourseRequest request) {
         return courseService.update(id, request);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping(ID_PATH)
     public void delete(@PathVariable @NotNull Long id) {
         courseService.delete(id);
     }
