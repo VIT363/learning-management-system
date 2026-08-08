@@ -6,9 +6,12 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     show-sql: true
 
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
 app:
-    scheduler:
-      cron: ${APP_SCHEDULER_CRON:0 0 3 * * ?}
+  scheduler:
+    cron: ${APP_SCHEDULER_CRON:0 0 3 * * ?}

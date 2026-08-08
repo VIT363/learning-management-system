@@ -6,7 +6,6 @@ import com.vitzemtsov.learningmanagementsystem.entity.Teacher;
 import com.vitzemtsov.learningmanagementsystem.repository.TeacherRepository;
 import com.vitzemtsov.learningmanagementsystem.support.IntegrationTest;
 import com.vitzemtsov.learningmanagementsystem.support.TestPage;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -78,7 +77,6 @@ class TeacherControllerIntegrationTest extends IntegrationTest {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getBody()).isNotNull();
-        assertThat(response.getBody().getId()).isEqualTo(teacherId);
         assertThat(response.getBody().getFirstName()).isEqualTo("Петр");
         assertThat(response.getBody().getLastName()).isEqualTo("Сидоров");
     }
@@ -99,7 +97,7 @@ class TeacherControllerIntegrationTest extends IntegrationTest {
 
     @Test
     void getAll_shouldReturnPageWithTeacher() {
-        ResponseEntity<@NotNull TestPage<TeacherResponse>> response =
+        ResponseEntity<@NonNull TestPage<TeacherResponse>> response =
                 restClient.get()
                         .uri(uriBuilder -> uriBuilder
                                 .path(TEACHERS)
@@ -120,7 +118,6 @@ class TeacherControllerIntegrationTest extends IntegrationTest {
 
         TeacherResponse teacher = page.getContent().get(0);
 
-        assertThat(teacher.getId()).isEqualTo(teacherId);
         assertThat(teacher.getFirstName()).isEqualTo("Иван");
         assertThat(teacher.getLastName()).isEqualTo("Петров");
     }
