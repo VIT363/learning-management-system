@@ -1,0 +1,52 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-students-groups
+      author: vitzemtsov
+
+      changes:
+        - createTable:
+            tableName: students_groups
+            columns:
+              - column:
+                  name: group_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_students_groups
+
+              - column:
+                  name: student_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_students_groups
+
+        - addForeignKeyConstraint:
+            baseTableName: students_groups
+            baseColumnNames: group_id
+            referencedTableName: groups
+            referencedColumnNames: id
+            constraintName: fk_students_groups_group
+
+        - addForeignKeyConstraint:
+            baseTableName: students_groups
+            baseColumnNames: student_id
+            referencedTableName: students
+            referencedColumnNames: id
+            constraintName: fk_students_groups_student
+
+        - createIndex:
+            tableName: students_groups
+            indexName: idx_students_groups_group
+            columns:
+              - column:
+                  name: group_id
+
+        - createIndex:
+            tableName: students_groups
+            indexName: idx_students_groups_student
+            columns:
+              - column:
+                  name: student_id

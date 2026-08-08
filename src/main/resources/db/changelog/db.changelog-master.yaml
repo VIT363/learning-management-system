@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/001-create-teachers.yaml
+
+  - include:
+      file: db/changelog/002-create-groups.yaml
+
+  - include:
+      file: db/changelog/003-create-students.yaml
+
+  - include:
+      file: db/changelog/004-create-courses.yaml
+
+  - include:
+      file: db/changelog/005-create-students-groups.yaml
+
+  - include:
+      file: db/changelog/006-create-schedules.yaml
